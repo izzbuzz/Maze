@@ -1,18 +1,26 @@
 using UnityEngine;
+using System.Collections;
 
-public class tilt : MonoBehaviour
+public class Tilt : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {   Vector3 rotationVector = new Vector3(0, 30, 0);
-        Quaternion rotation = Quaternion.Euler(0, 30, 0);
-        transform.SetLocalPositionAndRotation(transform.localPosition, rotation);
-
-    }
-    }
-
-    // Update is called once per frame
-    void Update()
+    void Tilt.Start()
     {
 
     }
+
+    public float speed = 10.0f;
+    public int maxtilt = 10;
+
+    void Update()
+    {
+        float translation = Input.GetAxis("Horizontal") * speed;
+        float rotation = Input.GetAxis("Vertical") * speed;
+
+        translation *= Time.deltaTime;
+        rotation *= Time.deltaTime;
+
+        transform.Rotate(0, 0, -translation);
+
+        transform.Rotate(rotation, 0, 0);
+    }
+}
